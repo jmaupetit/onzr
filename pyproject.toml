@@ -64,7 +64,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.codespell]
-skip = "*.lock,*.gif,*.json,./site,./.venv,./.git,./.*_cache"
+skip = "*.lock,*.gif,*.json,./site,./.venv,./.venv-vm,./.git,./.*_cache"
 check-hidden = true
 
 [tool.coverage.run]
