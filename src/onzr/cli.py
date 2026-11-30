@@ -726,12 +726,13 @@ def queue():
 
     with pager():
         for qt in queue.tracks:
+            release_date = qt.track.release_date
+            year = f" - {release_date.year}" if release_date is not None else ""
             track_infos = (
                 f"[white][bold]{qt.position + 1:-3d}[/] "
                 f"[{theme.title_color}]{qt.track.title}[white] - "
                 f"[{theme.artist_color}]{qt.track.artist} "
-                f"[{theme.album_color}]({qt.track.album} - "
-                f"{qt.track.release_date.year})[/]"
+                f"[{theme.album_color}]({qt.track.album}{year})[/]"
             )
             if queue.playing is not None and qt.position < queue.playing:
                 s = f"🏁 [italic]{track_infos}[/italic]"

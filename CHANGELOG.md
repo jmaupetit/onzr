@@ -21,6 +21,8 @@ and this project adheres to
 ### Fixed
 
 - Report settled player state after player control actions (was stale)
+- Server: list queue tracks while their info is still being fetched (crashed
+  `now --follow`)
 
 ## [0.7.0] - 2026-11-17
 

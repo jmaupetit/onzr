@@ -1029,3 +1029,17 @@ def test_track_serialize(deezer_client, responses):
         artist=track_artist,
         release_date=datetime.date(2025, 1, 1),
     )
+
+
+def test_track_serialize_pending(deezer_client, monkeypatch):
+    """Test the Track serialization when track info are not fetched yet."""
+    monkeypatch.setattr(Track, "_set_track_info", lambda self: None)
+    track = Track(client=deezer_client, track_id=1, background=True)
+
+    assert track.serialize() == TrackShort(
+        id=1,
+        title="fetching…",
+        album="fetching…",
+        artist="fetching…",
+        release_date=None,
+    )

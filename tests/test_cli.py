@@ -666,6 +666,17 @@ def test_queue_command(test_server, configured_cli_runner, configured_onzr, trac
     assert all(x in result.stdout for x in [f"🧵   {i}" for i in range(1, 4)])
 
 
+def test_queue_command_pending_track(
+    test_server, configured_cli_runner, configured_onzr, pending_track
+):
+    """Test the `onzr queue` command when a track info are not fetched yet."""
+    configured_onzr.queue.add([pending_track(1)])
+
+    result = configured_cli_runner.invoke(cli, ["queue"])
+    assert result.exit_code == ExitCodes.OK
+    assert "fetching… - fetching… (fetching…)" in result.stdout
+
+
 def test_clear_command(test_server, configured_cli_runner, configured_onzr, track):
     """Test the `onzr clear` command."""
     # Empty queue
@@ -745,6 +756,34 @@ def test_now_command_follow_quit(test_server, configured_cli_runner):
         result = configured_cli_runner.invoke(cli, ["now", "--follow"])
     assert result.exit_code == ExitCodes.OK
     assert next(keys, "exhausted") == "exhausted"
+
+
+def test_now_command_follow_add_track(
+    test_server, configured_cli_runner, configured_onzr, track, pending_track
+):
+    """Test adding a track while following does not crash the command."""
+    configured_onzr.queue.add([track(1)])
+    configured_onzr.queue.playing = 0
+
+    def add_track() -> None:
+        configured_onzr.queue.add([pending_track(2)])
+
+    actions = iter([add_track, None])
+
+    @contextmanager
+    def follow_keys():
+        def read_key(timeout):
+            if (action := next(actions)) is None:
+                return "q"
+            action()
+            return None
+
+        yield read_key
+
+    with patch("onzr.cli.follow_keys", follow_keys):
+        result = configured_cli_runner.invoke(cli, ["now", "--follow"])
+    assert result.exit_code == ExitCodes.OK
+    assert "Next: fetching…" in result.stdout
 
 
 def test_now_command_follow_ctrl_c(test_server, configured_cli_runner):

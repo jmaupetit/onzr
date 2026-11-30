@@ -609,8 +609,10 @@ class Track:
         return self._get_track_info_attribute("album")
 
     @property
-    def release_date(self) -> date:
-        """Get track release date."""
+    def release_date(self) -> date | None:
+        """Get track release date (None if track info are not fetched yet)."""
+        if self.track_info is None:
+            return None
         return self._get_track_info_attribute("release_date")
 
     @property

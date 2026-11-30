@@ -101,6 +101,28 @@ def test_queue_list_empty(client, configured_onzr, track):
     assert len(queue["tracks"]) == 0
 
 
+def test_queue_list_pending_track(client, configured_onzr, track, pending_track):
+    """Test the GET /queue/ endpoint when a track info are not fetched yet."""
+    configured_onzr.queue.add([track(1), pending_track(2)])
+
+    response = client.get("/queue/")
+    assert response.status_code == status.HTTP_200_OK
+    pending = response.json()["tracks"][1]["track"]
+    assert pending["id"] == 2  # noqa: PLR2004
+    assert pending["title"] == "fetching…"
+    assert pending["release_date"] is None
+
+
+def test_now_playing_pending_track(client, configured_onzr, pending_track):
+    """Test the GET /now endpoint when current track info are not fetched yet."""
+    configured_onzr.queue.add([pending_track(1)])
+    configured_onzr.queue.playing = 0
+
+    response = client.get("/now")
+    assert response.status_code == status.HTTP_200_OK
+    assert response.json()["track"]["title"] == "fetching…"
+
+
 def test_stream_track_empty_queue(client):
     """Test the GET /queue/{rank}/stream endpoint when queue is empty."""
     with client.stream("GET", "/queue/10/stream") as response:

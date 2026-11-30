@@ -271,3 +271,15 @@ def track(responses, configured_onzr, faker, monkeypatch):
         return track
 
     return _track
+
+
+@pytest.fixture
+def pending_track(configured_onzr, monkeypatch):
+    """Factory fixture for tracks with info that have not been fetched yet."""
+
+    def _pending_track(track_id: int):
+        with monkeypatch.context() as m:
+            m.setattr(Track, "_set_track_info", lambda self: None)
+            return Track(configured_onzr.deezer, track_id, background=False)
+
+    return _pending_track
