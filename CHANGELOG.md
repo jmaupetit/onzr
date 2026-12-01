@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-01
+
 ### Added
 
 - Server: automatically play the next track when the current one cannot be
@@ -181,8 +183,9 @@ and this project adheres to
 
 - Implement a draft CLI using VLC
 
-[unreleased]: https://github.com/jmaupetit/onzr/compare/v0.7.0...main
+[unreleased]: https://github.com/jmaupetit/onzr/compare/v0.8.0...main
 
+[0.8.0] https://github.com/jmaupetit/onzr/compare/v0.7.0...v0.8.0
 [0.7.0] https://github.com/jmaupetit/onzr/compare/v0.6.0...v0.7.0
 [0.6.0] https://github.com/jmaupetit/onzr/compare/v0.5.2...v0.6.0
 [0.5.2] https://github.com/jmaupetit/onzr/compare/v0.5.1...v0.5.2
