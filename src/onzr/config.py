@@ -4,7 +4,7 @@ import logging
 from functools import cache
 from pathlib import Path
 
-from pydantic import computed_field
+from pydantic import PositiveInt, computed_field
 from pydantic.networks import HttpUrl
 from pydantic_extra_types.color import Color
 from pydantic_settings import (
@@ -91,6 +91,9 @@ class Settings(BaseSettings):
     STREAM_TIMEOUT: float = 10.0  # in seconds
     # Stop playing after this number of consecutive track playback failures
     MAX_CONSECUTIVE_FAILURES: int = 5
+    # Add tracks from the last queued track radio when it starts playing
+    CONTINUOUS_PLAYING: bool = False
+    CONTINUOUS_PLAYING_BATCH_SIZE: PositiveInt = 5
 
     model_config = SettingsConfigDict(
         env_prefix=f"{APP_NAME.upper()}_",
