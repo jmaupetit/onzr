@@ -255,6 +255,28 @@ def test_deezer_client_track(responses, deezer_client):
     assert track.id == track_id
 
 
+def test_deezer_client_track_radio(responses, deezer_client):
+    """Test the DeezerClient `track_radio` method."""
+    songs = [DeezerSongFactory.build(SNG_ID=i) for i in (1, 2)]
+    responses.post(
+        "http://www.deezer.com/ajax/gw-light.php",
+        status=200,
+        json={
+            "error": {},
+            "results": {"data": [json.loads(s.model_dump_json()) for s in songs]},
+        },
+        match=[
+            matchers.query_param_matcher(
+                {"method": "song.getSearchTrackMix"}, strict_match=False
+            ),
+            matchers.json_params_matcher(
+                {"sng_id": "1", "start_with_input_track": False}
+            ),
+        ],
+    )
+    assert deezer_client.track_radio(1) == [s.to_short() for s in songs]
+
+
 def test_deezer_client_playlist(responses, deezer_client):
     """Test the DeezerClient `playlist` method."""
     playlist_id = 666

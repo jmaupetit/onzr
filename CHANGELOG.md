@@ -13,6 +13,8 @@ and this project adheres to
 - Project: add a Nix flake (development shell and package) with direnv
   support
 - Player: add `VLC_OPTIONS` setting to pass extra options to VLC
+- Server: keep playing tracks inspired from the last queued one (opt-in, see
+  `CONTINUOUS_PLAYING` and `CONTINUOUS_PLAYING_BATCH_SIZE` settings)
 
 ## [0.8.0] - 2026-12-01
 
