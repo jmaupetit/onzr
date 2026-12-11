@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Server: keep playing tracks inspired from the last queued one (opt-in, see
+  `CONTINUOUS_PLAYING` and `CONTINUOUS_PLAYING_BATCH_SIZE` settings)
+
 ## [0.8.0] - 2026-12-01
 
 ### Added

@@ -81,6 +81,26 @@ Default: `5`
 
 ---
 
+### `CONTINUOUS_PLAYING`
+
+Set to `true` to keep playing once the queue has been played: when the last
+queued track starts playing, tracks inspired from it (its Deezer radio) are
+added to the queue. Artist and title pairs that are already in the queue are
+ignored.
+
+Default: `false`
+
+---
+
+### `CONTINUOUS_PLAYING_BATCH_SIZE`
+
+Maximal number of tracks added at once to the queue when `CONTINUOUS_PLAYING`
+is active.
+
+Default: `5`
+
+---
+
 ### `CONNECTION_POOL_MAXSIZE`
 
 Sets up the HTTP requests connection pool maximal size, _i.e._ the maximal number
