@@ -8,6 +8,11 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Project: add a Nix flake (development shell and package) with direnv
+  support
+
 ## [0.8.0] - 2026-12-01
 
 ### Added

@@ -12,6 +12,47 @@ Contributing to Onzr requires the following dependencies to be installed:
     Depending on your operating system, use your favorite package manager
     (`brew`, `apt`, `pacman`, ...) to install them!
 
+### Using Nix
+
+If you use [Nix](https://nixos.org) (with flakes enabled), the project's flake
+provides a development shell with all required dependencies (Python, `uv`, VLC
+and GNU Make):
+
+```sh
+nix develop
+
+# or, to also get VHS (required to generate documentation GIFs)
+nix develop .#docs
+```
+
+Entering the shell syncs the project's virtual environment (`uv sync`) and
+exposes VLC libraries to `python-vlc`. With [direnv](https://direnv.net),
+run `direnv allow` once to enter it automatically.
+
+!!! Note
+
+    If a virtual environment was previously created with a uv-managed Python,
+    remove it first (`rm -rf .venv`).
+
+To install your development version of Onzr system-wide (instead of
+`uv tool install .`):
+
+```sh
+# Try it without installing it
+nix run .
+
+# Install it in your user profile
+nix profile install .
+
+# Upgrade it after changes
+nix profile upgrade onzr
+```
+
+!!! Note
+
+    Nix flakes only see files tracked by git: `git add` new files before
+    building the package.
+
 ## Bootstrap the project
 
 To quickly start contributing to this project, we've got you covered! Once

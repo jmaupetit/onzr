@@ -1,5 +1,5 @@
 # -- General
-SHELL := /bin/bash
+SHELL := bash
 
 # -- Docs
 DOCS_TAPES_PATH = scripts/docs

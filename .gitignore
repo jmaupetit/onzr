@@ -48,3 +48,7 @@ venv.bak/
 # -- Tools
 .coverage
 site
+
+# -- Nix
+.direnv
+result
