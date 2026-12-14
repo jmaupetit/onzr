@@ -27,3 +27,4 @@ DEEZER_BLOWFISH_SECRET: "g4el58wc0zvf9na1"
 #   # Messages
 #   alert_color: "red"
 # TRACK_STREAM_ENDPOINT: /queue/{rank}/stream
+# VLC_OPTIONS: []

@@ -81,6 +81,25 @@ Default: `5`
 
 ---
 
+### `VLC_OPTIONS`
+
+Extra command-line options passed to the VLC player (see `vlc --help` for
+available options).
+
+Default: `[]`
+
+!!! tip
+
+    If tracks stutter at the beginning of each song with PipeWire (_e.g._ on
+    NixOS), switch to the ALSA audio output:
+
+    ```yaml
+    VLC_OPTIONS:
+      - --aout=alsa
+    ```
+
+---
+
 ### `CONNECTION_POOL_MAXSIZE`
 
 Sets up the HTTP requests connection pool maximal size, _i.e._ the maximal number

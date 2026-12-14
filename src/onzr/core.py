@@ -123,7 +123,7 @@ class Onzr:
         )
 
         # Player
-        vlc_instance: Instance = Instance()
+        vlc_instance: Instance = Instance(*self.settings.VLC_OPTIONS)
         self.player: MediaListPlayer = vlc_instance.media_list_player_new()
 
         # Queue

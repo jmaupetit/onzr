@@ -81,6 +81,8 @@ class Settings(BaseSettings):
     FAVORITE_SONGS_PAGINATE_BY: int = 10000
 
     # Player
+    # Extra libVLC options (e.g. ["--aout=alsa"])
+    VLC_OPTIONS: list[str] = []
     # How long should we wait before getting player status after player control action?
     STATE_DELAY: float = 0.005  # in seconds
     # Polling interval and timeout while waiting for the player to leave transient

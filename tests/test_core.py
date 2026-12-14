@@ -2,6 +2,8 @@
 
 from unittest.mock import patch
 
+from onzr.core import Onzr
+
 
 def test_onzr_skip_failed_next(configured_onzr, track):
     """Test failed track is skipped when it's not the last queued track."""
@@ -76,3 +78,11 @@ def test_onzr_on_error_skips_in_thread(configured_onzr):
         target=configured_onzr._skip_failed, daemon=True
     )
     mocked_thread.return_value.start.assert_called_once()
+
+
+def test_onzr_vlc_options(deezer_user, settings):
+    """Test VLC_OPTIONS setting is passed to the VLC instance."""
+    settings.VLC_OPTIONS = ["--aout=alsa", "--no-video"]
+    with patch("onzr.core.Instance") as mocked_instance:
+        Onzr()
+    mocked_instance.assert_called_once_with("--aout=alsa", "--no-video")
