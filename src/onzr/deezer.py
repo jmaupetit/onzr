@@ -43,6 +43,7 @@ from .models.deezer import (
     DeezerSearchTrackResponse,
     DeezerSong,
     DeezerTrack,
+    DeezerTrackRadioResponse,
     DeezerUser,
     DeezerUserData,
     DeezerUserProfilePageTabPlaylists,
@@ -290,6 +291,16 @@ class DeezerClient(deezer.Deezer):
     def track(self, track_id: int) -> TrackShort:
         """Get track info."""
         return self._api(DeezerTrack, self.api.get_track, song_id=track_id).to_short()
+
+    def track_radio(self, track_id: int) -> List[TrackShort]:
+        """Get tracks inspired from a track (that may be included in results)."""
+        return self._api(
+            DeezerTrackRadioResponse,
+            self.gw.api_call,
+            callback=lambda r: [s.to_short() for s in r.data],
+            method="song.getSearchTrackMix",
+            args={"sng_id": str(track_id), "start_with_input_track": False},
+        )
 
     def playlist(self, playlist_id: int) -> PlaylistShort:
         """Get playlist tracks."""

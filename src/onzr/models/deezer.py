@@ -352,4 +352,5 @@ class DeezerSong(BaseDeezerModel):
 
 
 DeezerSongResponse = BaseDeezerGWResponse[DeezerSong]
+DeezerTrackRadioResponse = DeezerAPIResponseCollection[DeezerSong]
 DeezerFavoriteResponse = BaseDeezerGWResults[DeezerFavorite]
